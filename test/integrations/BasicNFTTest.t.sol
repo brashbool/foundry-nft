@@ -20,10 +20,7 @@ contract BasicNFTTest is Test {
     function testNameIsCorrect() public view {
         string memory expectedName = "Dogie";
         string memory actualName = basicNFT.name();
-        assert(
-            keccak256(abi.encodePacked(expectedName)) ==
-                keccak256(abi.encodePacked(actualName))
-        );
+        assert(keccak256(abi.encodePacked(expectedName)) == keccak256(abi.encodePacked(actualName)));
         assertEq(expectedName, actualName);
     }
 
@@ -32,9 +29,6 @@ contract BasicNFTTest is Test {
         basicNFT.mintNFT(PUG);
 
         assert(basicNFT.balanceOf(user) == 1);
-        assert(
-            keccak256(abi.encodePacked(PUG)) ==
-                keccak256(abi.encodePacked(basicNFT.tokenURI(0)))
-        );
+        assert(keccak256(abi.encodePacked(PUG)) == keccak256(abi.encodePacked(basicNFT.tokenURI(0))));
     }
 }
